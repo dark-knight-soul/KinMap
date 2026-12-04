@@ -1,5 +1,5 @@
-# Dependabot раз в неделю проверяет обновления библиотек и предлагает их запросом на слияние.
-# Мелкие обновления собираются в один запрос, чтобы не засорять список.
+# Dependabot раз в неделю проверяет обновления библиотек, раз в месяц — версии действий GitHub,
+# и предлагает их запросом на слияние. Мелкие обновления библиотек собираются в один запрос.
 version: 2
 updates:
   - package-ecosystem: npm
@@ -10,3 +10,8 @@ updates:
     groups:
       minor-and-patch:
         update-types: [minor, patch]
+  # версии действий GitHub в .github/workflows — раз в месяц
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
